@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos | Panadería Santa Rosa</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/marca.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"
+        defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <p><strong>Panadería Santa Rosa</strong></p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index-bootstrap.html#productos">Productos</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container py-4">
+        <h1>Haz tu pedido</h1>
+        <p>Te confirmaremos por WhatsApp en menos de una hora.</p>
+
+        <div id="estado" class="mb-3" role="status" aria-live="polite"></div>
+
+        <form action="/pedidos" method="POST" novalidate>
+            <fieldset class="mb-3 p-3">
+                <legend>Tus datos</legend>
+
+                <div class="mb-3">
+                    <label for="celular" class="form-label">Celular</label>
+                    <input type="tel" class="form-control" id="celular" name="celular" required
+                        aria-describedby="error-celular">
+                    <p class="error" id="error-celular"></p>
+                </div>
+
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required
+                        aria-describedby="error-nombre">
+                    <p class="error" id="error-nombre"></p>
+                </div>
+            </fieldset>
+
+            <fieldset class="mb-3 p-3">
+                <legend>Tu pedido</legend>
+
+                <div class="mb-3">
+                    <label for="producto" class="form-label">Producto</label>
+                    <select class="form-select" id="producto" name="producto" required
+                        aria-describedby="error-producto">
+                        <option value="">Elige un producto</option>
+                        <option>Pan francés</option>
+                        <option>Pan de yema</option>
+                        <option>Chancay</option>
+                        <option>Torta de chocolate</option>
+                    </select>
+                    <p class="error" id="error-producto"></p>
+                </div>
+
+                <div class="mb-3">
+                    <label for="cantidad" class="form-label">Cantidad</label>
+                    <input type="number" class="form-control" id="cantidad" name="cantidad" min="1" value="1" required
+                        aria-describedby="error-cantidad">
+                    <p class="error" id="error-cantidad"></p>
+                </div>
+
+                <div class="mb-3">
+                    <label for="fecha" class="form-label">Fecha de recojo</label>
+                    <input type="date" class="form-control" id="fecha" name="fecha" required
+                        aria-describedby="error-fecha">
+                    <p class="error" id="error-fecha"></p>
+                </div>
+
+                <div class="mb-3">
+                    <label for="notas" class="form-label">Indicaciones (opcional)</label>
+                    <textarea class="form-control" id="notas" name="notas" rows="3"></textarea>
+                </div>
+            </fieldset>
+
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="consentimiento" name="consentimiento" required
+                    aria-describedby="error-consentimiento">
+                <label class="form-check-label" for="consentimiento">Autorizo que usen mis datos solo para atender este
+                    pedido.</label>
+                <p class="error" id="error-consentimiento"></p>
+            </div>
+
+            <button type="submit" class="btn btn-marca">Enviar pedido</button>
+        </form>
+
+        <!-- Componente adicional del reto: Acordeón de preguntas frecuentes -->
+        <section aria-labelledby="titulo-faq" class="mb-4">
+            <h2 id="titulo-faq" class="h4 mb-3">Preguntas frecuentes</h2>
+            <div class="accordion" id="faqPedidos">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1"
+                            aria-expanded="true" aria-controls="faq1">
+                            ¿Con cuánta anticipación debo pedir tortas o cantidades grandes?
+                        </button>
+                    </h3>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqPedidos">
+                        <div class="accordion-body">
+                            Para tortas enteras o pedidos mayores a 100 unidades, te recomendamos pedir con al menos 24
+                            horas de anticipación.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                            ¿En qué tienda puedo recoger mi pedido?
+                        </button>
+                    </h3>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqPedidos">
+                        <div class="accordion-body">
+                            Puedes recoger en nuestra tienda principal o en la segunda tienda indícandolo en las
+                            observaciones.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página en 3 columnas (1 columna en móvil, 3 desde md) -->
+    <footer id="contacto" class="bg-cafe text-white py-4 mt-4">
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <h2 class="h5">Tiendas</h2>
+                    <p class="mb-1"><strong>Tienda 1:</strong> Av. Los Panaderos 123</p>
+                    <p class="mb-0"><strong>Tienda 2:</strong> Segunda tienda Santa Rosa</p>
+                </div>
+                <div class="col">
+                    <h2 class="h5">Horario</h2>
+                    <p class="mb-0">Lunes a sábado de 6:00 a 21:00 · Domingos de 6:00 a 13:00</p>
+                </div>
+                <div class="col">
+                    <h2 class="h5">Contacto</h2>
+                    <p class="mb-0">Celular: <a href="tel:+51900000000" class="text-white">900 000 000</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
